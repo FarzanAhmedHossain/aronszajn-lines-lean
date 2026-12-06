@@ -52,7 +52,7 @@ variable {C : Type u} [LinearOrder C]
 /-- The reverse of a Countryman line is Countryman. -/
 theorem dual (hC : IsCountryman C) : IsCountryman Cᵒᵈ := by
   obtain ⟨K, hcov, hch⟩ := hC.chains
-  refine ⟨fun h => hC.uncountable (by simpa using h), fun n => {p | (ofDual p.1, ofDual p.2) ∈ K n},
+  refine ⟨fun h => hC.uncountable h, fun n => {p | (ofDual p.1, ofDual p.2) ∈ K n},
     fun p => hcov (ofDual p.1, ofDual p.2), fun n p hp q hq hpq => ?_⟩
   have hne : (ofDual p.1, ofDual p.2) ≠ (ofDual q.1, ofDual q.2) := by
     intro h; apply hpq; simp only [Prod.mk.injEq] at h
