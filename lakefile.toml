@@ -1,0 +1,17 @@
+name = "AronszajnLines"
+version = "0.1.0"
+keywords = ["math", "set-theory", "order-theory"]
+defaultTargets = ["AronszajnLines"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "LOEmb"
+git = "https://github.com/FarzanAhmedHossain/laver-fraisse-lean"
+rev = "da90740558330e54c2347cbcc7371dc8a5ec99db"
+
+[[lean_lib]]
+name = "AronszajnLines"
