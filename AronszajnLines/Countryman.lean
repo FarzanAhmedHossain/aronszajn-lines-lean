@@ -36,7 +36,8 @@ theorem exists_ne_eq_of_not_countable {X : Type v} (hX : ¬ Countable X) (c : X 
 
 /-- A set covered by countably many countable sets is countable; used in the form
 "an uncountable type, covered by countably many sets, has an uncountable piece". -/
-theorem exists_not_countable_of_cover {X : Type v} (hX : ¬ Countable X) (S : ℕ → Set X)
+theorem exists_not_countable_of_cover {X : Type v} {ι : Type w} [Countable ι] (hX : ¬ Countable X)
+    (S : ι → Set X)
     (hS : ∀ x, ∃ n, x ∈ S n) : ∃ n, ¬ (S n).Countable := by
   by_contra hcon
   push Not at hcon

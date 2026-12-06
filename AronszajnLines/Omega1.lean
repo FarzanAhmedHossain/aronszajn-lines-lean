@@ -4,7 +4,7 @@ import AronszajnLines.Defs
 # Basic facts about `ω₁` as a linear order
 -/
 
-universe u v
+universe u v w
 
 namespace AronszajnLines
 
@@ -33,15 +33,27 @@ theorem omega1_countable_Iio (a : Omega1.{u}) : (Set.Iio a).Countable := by
   rw [this]
   exact hc.preimage Subtype.val_injective
 
-/-- Every uncountable well-ordered type contains a copy of `ω₁`. -/
-theorem emb_omega1_of_wellFoundedLT (W : Type u) [LinearOrder W] [WellFoundedLT W]
+/-- Every uncountable well-ordered type contains a copy of `ω₁` (any universes). -/
+theorem emb_omega1_of_wellFoundedLT (W : Type v) [LinearOrder W] [WellFoundedLT W]
     (h : ¬ Countable W) : Emb Omega1.{u} W := by
-  have hle : typeLT Omega1.{u} ≤ typeLT W := by
-    rw [type_toType, ← ord_aleph, Cardinal.ord_le, card_type, aleph_one_le_iff, lt_iff_not_ge,
+  have hle : Ordinal.lift.{v} (typeLT Omega1.{u}) ≤ Ordinal.lift.{u} (typeLT W) := by
+    rw [type_toType, ← ord_aleph, lift_ord, Cardinal.ord_le, ← Ordinal.lift_card, card_type,
+      lift_aleph, Ordinal.lift_one, aleph_one_le_iff, lt_iff_not_ge, Cardinal.lift_le_aleph0,
       Cardinal.mk_le_aleph0_iff]
     exact h
-  obtain ⟨f⟩ := type_le_iff.mp hle
+  obtain ⟨f⟩ := lift_type_le.{u, v, 0}.mp hle
   exact ⟨InitialSeg.toOrderEmbedding f⟩
+
+/-- `ω₁` in different universes. -/
+theorem emb_omega1_omega1 : Emb Omega1.{u} Omega1.{v} :=
+  emb_omega1_of_wellFoundedLT _ omega1_not_countable
+
+theorem emb_omega1_iff {X : Type w} [LinearOrder X] : Emb Omega1.{u} X ↔ Emb Omega1.{v} X :=
+  ⟨fun h => emb_omega1_omega1.trans h, fun h => emb_omega1_omega1.trans h⟩
+
+theorem emb_omega1_dual_iff {X : Type w} [LinearOrder X] :
+    Emb (Omega1.{u})ᵒᵈ X ↔ Emb (Omega1.{v})ᵒᵈ X :=
+  ⟨fun h => emb_omega1_omega1.dual.trans h, fun h => emb_omega1_omega1.dual.trans h⟩
 
 /-- Every uncountable subset of `ω₁` contains a copy of `ω₁`. -/
 theorem emb_omega1_of_not_countable (P : Set Omega1.{u}) (h : ¬ P.Countable) :

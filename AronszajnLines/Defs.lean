@@ -53,7 +53,9 @@ abbrev Omega1 : Type u := (ω₁ : Ordinal.{u}).ToType
 
 /-- A linear order is an **Aronszajn line** (A-line): it is uncountable and contains no copy of
 `ω₁`, no copy of `ω₁*`, and no uncountable suborder of real type (= embeddable into `ℝ`).
-See the module docstring for the comparison with [MR] §1 and Moore. -/
+See the module docstring for the comparison with [MR] §1 and Moore. The paper's literal class
+(uncountability dropped, so countable orders included) is `IsLiteralA` in `LiteralClass.lean`;
+the main theorem transfers to it (`mr_main_literal`). -/
 structure IsAronszajnLine (A : Type u) [LinearOrder A] : Prop where
   /-- Aronszajn lines are uncountable. -/
   uncountable : ¬ Countable A
