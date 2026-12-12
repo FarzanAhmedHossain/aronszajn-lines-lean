@@ -1,17 +1,22 @@
 # MooreDev: final audit (2026-12-12)
 
-*Repository note.* This audit was run in the development tree. Since then, the trivial
-`Smoke.lean` (8 lines) was dropped, and `CRank/` ([MR] Definition 4.2 and Theorem 4.3, 755 lines,
-reviewed separately) was added; the counts below are those of the audited tree.
+*Repository note.* This audit was run in the development tree, which also contains a trivial
+`Smoke.lean` (8 lines) that is not in this repository. The counts below are those of this
+repository's tree, and the build was re-run in this subproject.
 
-**Verdict: PASS.** Both headline theorems are proved unconditionally. Their statements are
-syntactically the MR package's `Hypotheses.lean` props. The library has no `sorry` and no
-`axiom`. The axiom closure is `propext`, `Classical.choice`, `Quot.sound`.
+**Verdict: PASS.** All three headline theorems (`mooreUniversality`, `mooreMinimality`,
+`mooreDichotomy`) are proved unconditionally. Their statements are syntactically the MR package's
+`Hypotheses.lean` props, so all three hypotheses of the MR package are discharged. The library has
+no `sorry` and no `axiom`. The axiom closure is `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Units
 
-All ten units are DONE with 0 sorries, and each review was ACCEPT: MIN, EMB, KG, CTREE, CLUB,
-M06, B4Z, G3, G1C, ASM.
+All twelve units are DONE with 0 sorries: MIN, EMB, KG, CTREE, CLUB, M06, B4Z, G3, G1C, ASM
+(each review was ACCEPT), CRank ([MR] Definition 4.2 and Theorem 4.3, the C-rank; see
+`CRank/PROGRESS.md`) and DICH (Moore's dichotomy, Moore 2009 Prop. 6.1 = [MR] Theorem 3.12; see
+`Dichotomy/PROGRESS.md`). DICH's proof is new (Moore 2009 states Prop. 6.1 without proof); it is
+complete and kernel-checked in Lean, but has not yet been written up or refereed as a paper proof
+(see `Dichotomy/PROGRESS.md`).
 
 ## 1. Full build
 
@@ -23,14 +28,15 @@ timeout 3600 lake build MooreDev 2>&1 | grep -E "error|warning|✖|Build complet
 The output was one line:
 
 ```
-Build completed successfully (7080 jobs).
+Build completed successfully (7107 jobs).
 ```
 
 * The build ran with `warningAsError = true`, `autoImplicit = false` and all lakefile linters
   (`longFile` limit 1500, 100-character lines, `sorryStatement`, and so on).
 * No errors, warnings or `sorry` warnings.
-* The `MooreDev` lean_lib glob `MooreDev.+` builds all 127 `.lean` files, including `Smoke.lean`,
-  `DefsSanity.lean` and `DefsBridgeMR.lean`.
+* The `MooreDev` lean_lib glob `MooreDev.+` builds all 138 `.lean` files, including
+  `DefsSanity.lean`, `DefsBridgeMR.lean` and the umbrella modules `CRank.lean` and
+  `Dichotomy.lean`.
 
 ## 2. Forbidden constructs
 
@@ -53,7 +59,8 @@ kernel-checked.
 
 ## 3. `#print axioms`
 
-The check file was a scratch file outside MooreDev, with `import MooreDev.Main`.
+The check files were scratch files outside MooreDev, with `import MooreDev.Main` and
+`import MooreDev.Dichotomy`. They were run with `lake env lean`.
 
 | Declaration | Axioms |
 |---|---|
@@ -63,6 +70,10 @@ The check file was a scratch file outside MooreDev, with `import MooreDev.Main`.
 | `Univ.BasisN.basisN` | `propext`, `Classical.choice`, `Quot.sound` |
 | `Univ.phiPFA` | `propext`, `Classical.choice`, `Quot.sound` |
 | `Univ.mooreUniversality_of` | `propext`, `Classical.choice`, `Quot.sound` |
+| `Univ.mooreDichotomy` | `propext`, `Classical.choice`, `Quot.sound` |
+| `Univ.Dichotomy.emb_of_mixed`, `.exists_interval_equi`, `.emb_of_cDense`, `.mixed_tfae` | `propext`, `Classical.choice`, `Quot.sound` |
+| `Univ.theorem_4_8_pfa`, `Univ.theorem_4_5_pfa` and the other nine `Univ.*_pfa` | `propext`, `Classical.choice`, `Quot.sound` |
+| `CRank.theorem_4_3`, `CRank.cRank_lt_omega2_of_isFragmented` | `propext`, `Classical.choice`, `Quot.sound` (see `CRank/PROGRESS.md`) |
 
 `Univ` abbreviates `Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ`.
 
@@ -72,13 +83,18 @@ The check file was a scratch file outside MooreDev, with `import MooreDev.Main`.
 |---|---|---|
 | `mooreUniversality` | `MooreDev/Main.lean` | `theorem mooreUniversality : MooreUniversality.{u} := mooreUniversality_of embedOfH BasisN.basisN phiPFA` |
 | `mooreMinimality` | `MooreDev/Minimality/Main.lean:35` | `theorem mooreMinimality : MooreMinimality.{u}` |
+| `mooreDichotomy` | `MooreDev/Dichotomy/Main.lean` | `theorem mooreDichotomy : MooreDichotomy.{u}` |
 
-Both are re-exported by `MooreDev/Main.lean`.
+The first two are re-exported by `MooreDev/Main.lean`. `mooreDichotomy` builds on
+`MooreDev/Main.lean` and is exported by the umbrella `MooreDev/Dichotomy.lean`.
+`MooreDev/Dichotomy/Payoff.lean` instantiates the MR main theorems (Theorems 1.2, 1.3, 3.12, 4.5
+in the repaired-hierarchy form, and 4.8) with all three, so they hold with `PFA` as the only
+set-theoretic hypothesis.
 
 A meta check (`run_cmd`, comparing `Expr`s without unfolding) reported, for each theorem:
 
 * `levelParams = [u]`.
-* The stored type is exactly `Expr.const Papers.martinez_ranero_wqo_aronszajn_lines_2011.MooreUniversality [u]`, or `…MooreMinimality [u]` for `mooreMinimality`.
+* The stored type is exactly `Expr.const Papers.martinez_ranero_wqo_aronszajn_lines_2011.MooreUniversality [u]`, or `…MooreMinimality [u]` / `…MooreDichotomy [u]`.
 * `syntacticEq = true`.
 * The constant is declared in module `Papers.martinez_ranero_wqo_aronszajn_lines_2011.Hypotheses`.
 
@@ -89,9 +105,11 @@ example : MooreUniversality.{0} := Univ.mooreUniversality
 example : MooreMinimality.{0} := Univ.mooreMinimality
 example : MooreUniversality.{v} := Univ.mooreUniversality.{v}
 example : MooreMinimality.{v} := Univ.mooreMinimality.{v}
+example : MooreDichotomy.{0} := Univ.mooreDichotomy
+example : MooreDichotomy.{v} := Univ.mooreDichotomy.{v}
 ```
 
-MooreDev declares nothing named `MooreUniversality`, `MooreMinimality`, `MooreEta`,
+MooreDev declares nothing named `MooreUniversality`, `MooreMinimality`, `MooreDichotomy`, `MooreEta`,
 `IsCountryman`, `IsAronszajnLine`, `ProperForcingAxiom` or `MartinsAxiom`. It has no `export`,
 `notation`, `macro` or `elab` that could shadow them.
 
@@ -102,7 +120,7 @@ FarzanAhmedHossain/formal-papers-2011 (the head of google-deepmind/formal-papers
 
 | Directory | `.lean` files | Lines | Unit |
 |---|---|---|---|
-| `MooreDev/` (top level: `Defs*`, `Main`, `Smoke`) | 9 | 1514 | DEFS / ASM |
+| `MooreDev/` (top level: `Defs*`, `Main`, umbrellas `CRank`, `Dichotomy`) | 10 | 1581 | DEFS / ASM / CRank / DICH |
 | `BasisN/` | 9 | 2109 | G1C |
 | `Carrier/` | 20 | 5348 | B4Z |
 | `ClubIso/` | 11 | 2444 | CLUB |
@@ -113,7 +131,9 @@ FarzanAhmedHossain/formal-papers-2011 (the head of google-deepmind/formal-papers
 | `Moore2006/` | 7 | 1372 | M06 |
 | `Moore2006B/` | 21 | 5819 | G3 |
 | `Universality/` | 6 | 1425 | ASM |
-| **Total** | **127** | **29598** | |
+| `CRank/` | 4 | 721 | CRank |
+| `Dichotomy/` | 6 | 959 | DICH |
+| **Total** | **138** | **31345** | |
 
 The largest file is `Carrier/Tower.lean` with 610 lines, so every file is under the 1500-line
 limit.
@@ -123,9 +143,9 @@ limit.
 **None.**
 
 * There are no `sorry`s anywhere in MooreDev (§2).
-* `mooreUniversality` and `mooreMinimality` take no arguments. Their types are the bare MR props
-  (§4). The MR props contain the antecedents `PFA` and `MA(ℵ₁)` respectively; those are the
-  paper's own hypotheses.
+* `mooreUniversality`, `mooreMinimality` and `mooreDichotomy` take no arguments. Their types are
+  the bare MR props (§4). The MR props contain the antecedents `PFA`, `MA(ℵ₁)` and `PFA`
+  respectively; those are the paper's own hypotheses.
 * Every intermediate theorem that takes a hypothesis is discharged by a proved theorem:
 
 | Conditional theorem | Hypotheses | Discharged by | Paper step |
@@ -145,9 +165,6 @@ These are style and tooling observations only.
   modules: `module` plus `public import`s and a module docstring. They have no
   `@[expose] public section` and contain no declarations. All other files follow the MR header
   pattern.
-* **`lake env lean` fails on MR imports.** `lake env lean MooreDev/X.lean` fails for files that
-  import the MR package, because of a stray `Main`-only build directory in formal-papers. Use
-  `lake build MooreDev.X`, or the `LEAN_PATH` command in `NOTES.md` §6.
 * **Strength-preserving deviations.** Each unit's `PROGRESS.md` records its proof-design deviations,
   and each states that no statement was weakened. See `Universality/`, `EmbedOfH/`, `KGate/`,
   `ClubIso/` and `Moore2006B/`.
