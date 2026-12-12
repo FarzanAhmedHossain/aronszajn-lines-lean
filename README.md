@@ -205,6 +205,14 @@ import AronszajnLines
 | `Main.lean` | headline statements and the main theorem |
 | `Fact311.lean` | historical: [MR]'s own proof of Fact 3.11 |
 
+## Subproject: `MooreUniversality/`
+
+The separate Lake project [`MooreUniversality/`](MooreUniversality/README.md) (Lean `v4.36.0`,
+PaperLib, module system) proves Moore's universality theorem and the minimality hypothesis
+unconditionally from PaperLib's PFA and MA(ℵ₁), as `theorem mooreUniversality :
+MooreUniversality.{u}` and `theorem mooreMinimality : MooreMinimality.{u}`, the props stated in the
+MR work package of formal-papers-2011. It also formalizes [MR] Definition 4.2 and Theorem 4.3.
+
 ## Related work
 
 This formalization was written alongside the author's paper on automorphisms of the

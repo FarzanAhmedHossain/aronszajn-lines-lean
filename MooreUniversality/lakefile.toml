@@ -1,0 +1,36 @@
+name = "MooreUniversality"
+defaultTargets = ["MooreDev"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+warn.sorry = true
+warningAsError = true
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+weak.linter.sorryStatement = true
+weak.linter.structurePropField = true
+weak.linter.style.header = false
+weak.linter.style.longFile = 1500
+weak.linter.style.longFileDefValue = 1500
+
+# PaperLib (formal-papers hub). Named "PaperLib" so that it also satisfies the MR package's
+# requirement of the same name; this root pin takes precedence.
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "49b5d41e2a5d1ccbb67c171160a8a5edeb37b275"
+
+# The Martinez-Ranero work package (Hypotheses.lean: MooreUniversality, MooreMinimality, ...),
+# at the head of google-deepmind/formal-papers-2011 PR #1.
+[[require]]
+name = "martinez-ranero-wqo-aronszajn-lines-2011"
+git = "https://github.com/FarzanAhmedHossain/formal-papers-2011"
+rev = "7d2e84762baed49f354fae1aca937c6eb0c385bd"
+subDir = "journals/martinez-ranero-wqo-aronszajn-lines-2011"
+
+[[lean_lib]]
+name = "MooreDev"
+globs = ["MooreDev.+"]
