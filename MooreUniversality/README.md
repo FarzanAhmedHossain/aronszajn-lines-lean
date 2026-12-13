@@ -1,7 +1,7 @@
 # Moore's universal Aronszajn line, unconditionally (Lean 4)
 
 This subproject proves, from PaperLib's combinatorial Proper Forcing Axiom and Martin's Axiom, the
-two hypotheses that the Martinez-Ranero work package
+three hypotheses that the Martinez-Ranero work package
 ([formal-papers-2011 PR #1](https://github.com/google-deepmind/formal-papers-2011/pull/1))
 states as explicit `Prop`s in `Hypotheses.lean`:
 
@@ -11,15 +11,42 @@ theorem mooreUniversality : MooreUniversality.{u}
   -- PFA → ∀ Countryman C, ∀ Aronszajn line A, A ↪o MooreEta C   (Moore 2009, Thm 1.2)
 theorem mooreMinimality : MooreMinimality.{u}
   -- MA(ℵ₁) → every Countryman line embeds into every uncountable suborder of it
+
+-- MooreDev/Dichotomy/Main.lean
+theorem mooreDichotomy : MooreDichotomy.{u}
+  -- PFA → ∀ Countryman C, ∀ Aronszajn line A,
+  --   A ≡ MooreEta C ∨ A has a nonempty interval I with I ≡ C or I ≡ C*
+  --   (Moore 2009, Prop. 6.1 = [MR] Thm 3.12)
 ```
 
-Both theorems have exactly the types of the MR package's props (checked syntactically, see
+All three theorems have exactly the types of the MR package's props (checked syntactically, see
 `MooreDev/STATUS.md`), contain no `sorry`, and depend only on `propext`, `Classical.choice` and
 `Quot.sound`.
 
 It also contains `MooreDev/CRank/`: [MR] Definition 4.2 (the transfinite condensation maps
 `c_α`) and Theorem 4.3 (for a fragmented Aronszajn line the condensations stabilize below ω₂; the
 C-rank), which the MR package bypasses (its README, note 15).
+
+**Moore's dichotomy.** Moore states Prop. 6.1 of *A universal Aronszajn line* (2009) without proof,
+and we found no proof in the literature. The proof in `MooreDev/Dichotomy/` is new. It splits on
+whether every uncountable interval of `A` contains copies of both `C` and `C*`:
+- If so, a fusion argument along `ζ_C` embeds `η_C` into `A` (ZFC plus [MR] Fact 3.11 under
+  MA(ℵ₁)), and universality gives `A ≡ η_C`.
+- If not, an uncountable interval omits `C` or `C*`, and `embedOfH` with `BasisN` makes it
+  `≡ C` or `≡ C*`.
+
+The proof is complete and kernel-checked, but it has not yet been written up or refereed as a
+paper proof; `MooreDev/Dichotomy/PROGRESS.md` gives the outline.
+
+`MooreDev/Dichotomy/Payoff.lean` instantiates the MR package's main theorems (Theorems 1.2, 1.3,
+3.12, 4.5 in the package's repaired-hierarchy form, and 4.8) with all three theorems. They then
+hold with PFA as the only set-theoretic hypothesis, for example:
+
+```lean
+theorem theorem_4_8_pfa (hPFA : Forcing.ProperForcingAxiom.{u}) :
+    Descriptive.IsBetterQuasiOrder
+      (fun A B : {L : LinOrd.{u} // Order.IsAronszajnLine L} ↦ Nonempty (A.1 ↪o B.1))
+```
 
 ## Layout
 
@@ -35,6 +62,7 @@ C-rank), which the MR package bypasses (its README, note 15).
 | `MooreDev/BasisN` | `BasisN` |
 | `MooreDev/Universality` | the assembly: `mooreUniversality_of` |
 | `MooreDev/CRank` | [MR] Definition 4.2 and Theorem 4.3 |
+| `MooreDev/Dichotomy` | `mooreDichotomy` and the PFA-only MR main theorems (`Payoff.lean`) |
 
 `MooreDev/NOTES.md` documents the definitions; `MooreDev/STATUS.md` is the final audit. Docstrings
 cite paper-level gate proofs (GF6, G1a–G1c, G2, G3, GB1b, K) by section; those notes are not part

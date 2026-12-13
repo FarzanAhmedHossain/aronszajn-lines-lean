@@ -208,10 +208,14 @@ import AronszajnLines
 ## Subproject: `MooreUniversality/`
 
 The separate Lake project [`MooreUniversality/`](MooreUniversality/README.md) (Lean `v4.36.0`,
-PaperLib, module system) proves Moore's universality theorem and the minimality hypothesis
-unconditionally from PaperLib's PFA and MA(ℵ₁), as `theorem mooreUniversality :
-MooreUniversality.{u}` and `theorem mooreMinimality : MooreMinimality.{u}`, the props stated in the
-MR work package of formal-papers-2011. It also formalizes [MR] Definition 4.2 and Theorem 4.3.
+PaperLib, module system) proves all three hypotheses of the MR work package of formal-papers-2011
+unconditionally from PaperLib's PFA and MA(ℵ₁): `theorem mooreUniversality :
+MooreUniversality.{u}`, `theorem mooreMinimality : MooreMinimality.{u}` and `theorem
+mooreDichotomy : MooreDichotomy.{u}`. Moore states the dichotomy (2009, Prop. 6.1 = [MR] Thm 3.12)
+without proof. The proof there is new; it is kernel-checked but not yet refereed as a paper proof.
+With these, the MR package's main theorems, including Theorem 4.8 (Aronszajn lines are bqo), hold
+with PFA as the only set-theoretic hypothesis. The subproject also formalizes [MR] Definition 4.2
+and Theorem 4.3.
 
 ## Related work
 
