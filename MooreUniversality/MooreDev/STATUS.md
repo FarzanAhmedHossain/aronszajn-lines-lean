@@ -120,7 +120,7 @@ FarzanAhmedHossain/formal-papers-2011 (the head of google-deepmind/formal-papers
 
 | Directory | `.lean` files | Lines | Unit |
 |---|---|---|---|
-| `MooreDev/` (top level: `Defs*`, `Main`, umbrellas `CRank`, `Dichotomy`) | 10 | 1581 | DEFS / ASM / CRank / DICH |
+| `MooreDev/` (top level: `Defs*`, `Main`, umbrellas `CRank`, `Dichotomy`) | 10 | 1584 | DEFS / ASM / CRank / DICH |
 | `BasisN/` | 9 | 2109 | G1C |
 | `Carrier/` | 20 | 5348 | B4Z |
 | `ClubIso/` | 11 | 2444 | CLUB |
@@ -132,8 +132,8 @@ FarzanAhmedHossain/formal-papers-2011 (the head of google-deepmind/formal-papers
 | `Moore2006B/` | 21 | 5819 | G3 |
 | `Universality/` | 6 | 1425 | ASM |
 | `CRank/` | 4 | 721 | CRank |
-| `Dichotomy/` | 6 | 959 | DICH |
-| **Total** | **138** | **31345** | |
+| `Dichotomy/` | 6 | 974 | DICH |
+| **Total** | **138** | **31363** | |
 
 The largest file is `Carrier/Tower.lean` with 610 lines, so every file is under the 1500-line
 limit.

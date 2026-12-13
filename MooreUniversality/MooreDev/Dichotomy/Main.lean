@@ -5,14 +5,17 @@ Authors: Farzan Ahmed Hossain
 -/
 module
 
-/- Source paper attribution (adapted work):
-   Adapted (AI-generated Lean 4 formalization) from: Carlos Martinez-Ranero, "Well-quasi-ordering
-   Aronszajn lines", Fund. Math. 213 (2011), 197-211, DOI:
-   https://doi.org/10.4064/fm213-3-1. Original paper copyright (c) the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   author is implied. See README.md.
+/- Source attribution (new proof of a stated result):
+   Statement from: Justin Tatch Moore, "A universal Aronszajn line", Math. Res. Lett. 16 (2009),
+   121-131, Proposition 6.1, stated there without proof; cited as Theorem 3.12 in Carlos
+   Martinez-Ranero, "Well-quasi-ordering Aronszajn lines", Fund. Math. 213 (2011), 197-211, DOI:
+   https://doi.org/10.4064/fm213-3-1, which is copyright (c) the author(s) and licensed under
+   CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
+   https://creativecommons.org/licenses/by/4.0/legalcode). The proof of Proposition 6.1 in this
+   unit is new (AI-generated Lean 4 formalization) and is not adapted from either paper; it uses
+   [MR] Fact 3.11 and the definitions and theorems of the Martinez-Ranero work package. The
+   statement on [MR] p. 205 (Theorem W) is likewise taken from [MR]; its proof here is new. No
+   endorsement by the original authors is implied. See README.md.
 -/
 
 public import MooreDev.Dichotomy.Mixed
