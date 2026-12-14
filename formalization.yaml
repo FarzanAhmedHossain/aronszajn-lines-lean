@@ -26,13 +26,10 @@ project:
   responsible_maintainers:
     - Farzan Ahmed Hossain
 
-repository:
-  # Thin wrapper: the proofs are in the Martinez-Ranero package of this repository, at this
-  # revision (directory journals/martinez-ranero-wqo-aronszajn-lines-2011).
-  role: thin-wrapper
-  substantive_formalization:
-    id: https://github.com/FarzanAhmedHossain/formal-papers-2011
-    revision: f23518521cb557ac34d77b3c5c403482024f436a
+# This repository is self-contained: it vendors, verbatim, the 152-module Martinez-Ranero package
+# (FarzanAhmedHossain/formal-papers-2011 @ f23518521cb557ac34d77b3c5c403482024f436a) and the 155
+# PaperLib modules it imports (google-deepmind/formal-papers @
+# 49b5d41e2a5d1ccbb67c171160a8a5edeb37b275). See NOTICE and related_formalizations.
 
 classification:
   arxiv:
@@ -150,6 +147,19 @@ sources:
       dichotomy (moore_dichotomy) and the embedding of C into eta_C, not from Moore's Section 5
       argument.
     author_endorsement: not-contacted
+
+related_formalizations:
+  - id: https://github.com/FarzanAhmedHossain/formal-papers-2011/tree/f23518521cb557ac34d77b3c5c403482024f436a/journals/martinez-ranero-wqo-aronszajn-lines-2011
+    relationship: builds-on
+    note: >-
+      The Papers/ directory is a verbatim copy of this package (Apache-2.0), the formalization of
+      Martinez-Ranero (2011) together with Moore's minimality, universality and dichotomy theorems,
+      submitted as google-deepmind/formal-papers-2011 pull request 1.
+  - id: https://github.com/google-deepmind/formal-papers/tree/49b5d41e2a5d1ccbb67c171160a8a5edeb37b275
+    relationship: builds-on
+    note: >-
+      The PaperLib/ directory is a verbatim copy of the 155 PaperLib modules (Apache-2.0) that the
+      package imports (forcing, PFA, MA, Aronszajn lines, better-quasi-orders).
 
 status:
   scope: >-

@@ -1,0 +1,15 @@
+This repository contains verbatim copies of Lean source files from two Apache-2.0 projects:
+
+* PaperLib/ — 155 modules of google-deepmind/formal-papers
+  (https://github.com/google-deepmind/formal-papers), revision
+  49b5d41e2a5d1ccbb67c171160a8a5edeb37b275, licensed under the Apache License, Version 2.0.
+  Each file keeps its original copyright header.
+
+* Papers/ — the Martinez-Ranero package journals/martinez-ranero-wqo-aronszajn-lines-2011 of
+  FarzanAhmedHossain/formal-papers-2011 (https://github.com/FarzanAhmedHossain/formal-papers-2011),
+  revision f23518521cb557ac34d77b3c5c403482024f436a, licensed under the Apache License,
+  Version 2.0. Its files carry the attribution notices for C. Martinez-Ranero, "Well-quasi-ordering
+  Aronszajn lines", Fund. Math. 213 (2011), 197–211 (CC BY), as in the original.
+
+Only the modules needed by Solution.lean are included; none were modified. The full text of the
+Apache License, Version 2.0 is in LICENSE.
