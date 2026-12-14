@@ -1,0 +1,49 @@
+name = "aronszajn-pfa"
+version = "0.1.0"
+defaultTargets = ["ChallengeDeps", "Challenge", "Bridge", "Solution", "NonVacuity"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# PaperLib (the formal-papers hub). Named "PaperLib" so that this root pin also satisfies the
+# requirement of the same name in the Martinez-Ranero package below.
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "49b5d41e2a5d1ccbb67c171160a8a5edeb37b275"
+
+# The substantive formalization: the Martinez-Ranero package (Moore's minimality, universality
+# and dichotomy theorems, and [MR] Theorems 1.2 and 4.8).
+[[require]]
+name = "martinez-ranero-wqo-aronszajn-lines-2011"
+git = "https://github.com/FarzanAhmedHossain/formal-papers-2011"
+rev = "f23518521cb557ac34d77b3c5c403482024f436a"
+subDir = "journals/martinez-ranero-wqo-aronszajn-lines-2011"
+
+# Trusted, Mathlib-only definition layer (inlined verbatim in Challenge.lean).
+[[lean_lib]]
+name = "ChallengeDeps"
+roots = ["ChallengeDeps"]
+
+# Trusted challenge module: the statements, with `sorry` proofs. Imports Mathlib only.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+# Untrusted: bridges between the ChallengeDeps definitions and the PaperLib / package ones.
+[[lean_lib]]
+name = "Bridge"
+roots = ["Bridge"]
+
+# Untrusted solution module: the Challenge statements, proved.
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+# Untrusted, not checked by comparator: calibration of the PFA / MA hypotheses (non-vacuity).
+[[lean_lib]]
+name = "NonVacuity"
+roots = ["NonVacuity"]

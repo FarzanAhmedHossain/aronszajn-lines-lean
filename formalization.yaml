@@ -1,0 +1,268 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT. formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml).
+version: v0.4
+
+project:
+  name: "Aronszajn lines under PFA: Moore's dichotomy and universality, Martinez-Ranero's wqo theorem"
+  description: >-
+    Mathlib-only statements, checked with comparator, of the structure theory of Aronszajn lines
+    under the Proper Forcing Axiom, proved in Lean 4 in the Martinez-Ranero package of
+    FarzanAhmedHossain/formal-papers-2011 (built on PaperLib). Under PFA (stated for forcing notions
+    in the universe of the orders): J. T. Moore's universality theorem (every Aronszajn line embeds
+    into Moore's line eta_C, for any Countryman line C), Moore's dichotomy (every Aronszajn line is
+    bi-embeddable with eta_C or has a nonempty interval bi-embeddable with C or its reverse; Moore
+    stated it without proof and with a misprint, and the proof here is new), Moore's basis theorem
+    (every Aronszajn line contains C or its reverse), and C. Martinez-Ranero's theorem that the
+    Aronszajn lines are well-quasi-ordered and even better-quasi-ordered by embeddability (also for
+    the class of Aronszajn or countable lines). Under MA(aleph_1): every Countryman line embeds into
+    each of its uncountable suborders. In ZFC: a Countryman line exists. PFA, MA(aleph_1), properness,
+    Aronszajn and Countryman lines, eta_C and better-quasi-orders are defined in the trusted
+    Mathlib-only layer as copies of the PaperLib and package definitions. All theorems depend only
+    on propext, Classical.choice and Quot.sound. The Lean code was written by Claude (Anthropic)
+    under the direction of the human author.
+  authors:
+    - Farzan Ahmed Hossain
+  license: Apache-2.0
+  responsible_maintainers:
+    - Farzan Ahmed Hossain
+
+repository:
+  # Thin wrapper: the proofs are in the Martinez-Ranero package of this repository, at this
+  # revision (directory journals/martinez-ranero-wqo-aronszajn-lines-2011).
+  role: thin-wrapper
+  substantive_formalization:
+    id: https://github.com/FarzanAhmedHossain/formal-papers-2011
+    revision: f23518521cb557ac34d77b3c5c403482024f436a
+
+classification:
+  arxiv:
+    - math.LO
+  msc2020:
+    - 03E35
+    - 03E50
+    - 03E57
+    - 06A05
+
+sources:
+  - title: A universal Aronszajn line
+    authors:
+      - Justin Tatch Moore
+    id: doi:10.4310/MRL.2009.v16.n1.a12
+    type: article
+    location: Math. Res. Lett. 16 (2009), no. 1, 121-131, Theorem 1.2
+    relationship: formalizes
+    note: >-
+      Theorem 1.2 (PFA: every Aronszajn line embeds into eta_C) is moore_universality. The
+      package's proof follows Moore's argument; Fact 2.3, stated there without proof, is proved,
+      and the embedding step of Section 3 is proved by a different route. (This article is listed
+      twice, with one relationship per result: Theorem 1.2 here, Proposition 6.1 below.)
+    author_endorsement: not-contacted
+  - title: A universal Aronszajn line (Proposition 6.1)
+    authors:
+      - Justin Tatch Moore
+    id: doi:10.4310/MRL.2009.v16.n1.a12
+    type: article
+    location: Math. Res. Lett. 16 (2009), no. 1, 121-131, Proposition 6.1
+    relationship: independently-proves
+    note: >-
+      Proposition 6.1 (the dichotomy) is stated in the concluding remarks without proof, and its
+      first alternative is misprinted as "bi-embeddable with C"; as printed it is false (eta_C itself
+      is a counterexample). moore_dichotomy states the corrected form (eta_C), which Martinez-Ranero
+      uses as Theorem 3.12; the proof in the package (Univ/Dichotomy/) is new and has not been
+      written up or refereed as a paper proof.
+    author_endorsement: not-contacted
+  - title: omega_1 and -omega_1 may be the only minimal uncountable linear orders
+    authors:
+      - Justin Tatch Moore
+    id: doi:10.1307/mmj/1187647002
+    type: article
+    location: Michigan Math. J. 55 (2007), no. 2, 437-457, Theorem 1.6
+    relationship: background
+    note: >-
+      Theorem 1.6 (MA(aleph_1): every Countryman line is minimal) is the statement of
+      countryman_minimal_of_MA. Moore cites it without a full proof (it is essentially Todorcevic,
+      Walks on Ordinals and Their Characteristics, Theorem 2.1.12, listed below as the proof
+      source).
+    author_endorsement: not-contacted
+  - title: Walks on Ordinals and Their Characteristics
+    authors:
+      - Stevo Todorcevic
+    id: doi:10.1007/978-3-7643-8529-3
+    type: book
+    location: Progress in Mathematics 263, Birkhauser (2007), Theorem 2.1.12
+    relationship: independently-proves
+    note: >-
+      Theorem 2.1.12 proves the minimality of Countryman lines under MA(aleph_1)
+      (countryman_minimal_of_MA; cited by Martinez-Ranero as Fact 3.10). The package proves it by
+      a different route, along the argument of Moore 2009, Section 3, under MA(aleph_1). Coherent
+      sequences from this book are also background for the construction used for
+      exists_countryman_line.
+    author_endorsement: not-contacted
+  - title: Well-quasi-ordering Aronszajn lines
+    authors:
+      - Carlos Martinez-Ranero
+    id: doi:10.4064/fm213-3-1
+    type: article
+    location: Fund. Math. 213 (2011), 197-211, Theorems 1.2, 1.3, 4.8
+    relationship: formalizes
+    note: >-
+      Theorem 1.2 (PFA: Aronszajn lines are wqo) is aronszajn_lines_wqo / aronszajn_lines_wqo_seq,
+      Theorem 4.8 (bqo) is aronszajn_lines_bqo, both also for the class of Aronszajn or countable
+      lines (aronszajn_or_countable_wqo / _bqo), and Theorem 1.3 is
+      aronszajn_contains_countryman_or_reverse.
+    author_endorsement: not-contacted
+  - title: Decomposing uncountable squares to countably many chains
+    authors:
+      - Saharon Shelah
+    id: doi:10.1016/0097-3165(76)90053-4
+    type: article
+    location: J. Combin. Theory Ser. A 21 (1976), 110-114
+    relationship: independently-proves
+    note: >-
+      Existence of Countryman lines in ZFC (exists_countryman_line). The package proves it not by
+      Shelah's argument but by Todorcevic's construction from a coherent finite-to-one sequence
+      (Todorcevic 1987, below).
+    author_endorsement: not-contacted
+  - title: Partitioning pairs of countable ordinals
+    authors:
+      - Stevo Todorcevic
+    id: doi:10.1007/BF02392561
+    type: article
+    location: Acta Math. 159 (1987), 261-294
+    relationship: background
+    note: >-
+      Coherent-sequence construction of Countryman lines, which the package's proof of
+      exists_countryman_line (CountrymanExistence.lean) follows in outline.
+    author_endorsement: not-contacted
+  - title: A five element basis for the uncountable linear orders
+    authors:
+      - Justin Tatch Moore
+    id: doi:10.4007/annals.2006.163.669
+    type: article
+    location: Ann. of Math. (2) 163 (2006), no. 2, 669-688
+    relationship: independently-proves
+    note: >-
+      Moore's basis theorem for Aronszajn lines under PFA ([MR] Theorem 1.3) is
+      aronszajn_contains_countryman_or_reverse. The package's theorem_1_3 derives it from the
+      dichotomy (moore_dichotomy) and the embedding of C into eta_C, not from Moore's Section 5
+      argument.
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    Thin wrapper. The submitted configuration comparator.json covers the ten Mathlib-only statements
+    of Challenge.lean; Solution.lean proves them by delegating to the Martinez-Ranero package via
+    the translation layer Bridge.lean. Not stated here (they need large extra definition layers):
+    the C-rank ([MR] Definition 4.2, Theorem 4.3) and the hierarchy of fragmented Aronszajn lines
+    ([MR] Theorem 4.5, Lemma 4.7), which the package also proves.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: moore_universality
+      file: Challenge.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: moore_dichotomy
+      file: Challenge.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: aronszajn_lines_wqo
+      file: Challenge.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: aronszajn_lines_bqo
+      file: Challenge.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: countryman_minimal_of_MA
+      file: Challenge.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Claude
+      framework: Claude Code
+      tool_setup: >-
+        Claude (Anthropic) agents wrote all Lean code (the substantive formalization, this wrapper's
+        definition layer, statements and bridges), iterating against the Lean compiler. The human
+        author chose the targets, directed the work and reviewed the outputs.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not recorded
+      prompting_notes: n/a
+  spend_usd: not tracked
+  notes: >-
+    All Lean code was produced by Claude; the human author wrote no Lean by hand.
+
+fidelity:
+  divergences: >-
+    PFA and MA(aleph_1) quantify over forcing notions (preorders) in Type u, the universe of the
+    linear orders; reading Type u as V_kappa for an inaccessible kappa these are the usual axioms.
+    "No uncountable separable suborder" is rendered, as in PaperLib's IsAronszajnLine, as "no
+    uncountable set of reals order-embeds"; the equivalence of the two readings is not formalized.
+    The class of [MR] Section 1 (no omega_1, no omega_1*, no uncountable separable suborder) is
+    stated as "Aronszajn line or countable", which the package proves equivalent (isLiteralA_iff).
+    Moore's Proposition 6.1 is stated in its corrected form (eta_C for C). Better-quasi-orders are
+    defined via locally constant maps on [N]^infinity with the shift (PaperLib's definition).
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - Claude
+  notes: >-
+    Challenge.lean was checked against the sources by Claude agents; it has not been independently
+    reviewed by a human. Recorded checks: #print axioms for all ten statements (exactly propext,
+    Classical.choice, Quot.sound); the statements and the 103 AronszajnPFA constants elaborate
+    identically on the challenge and solution sides; lake comparator (Lean v4.36.0) accepts the
+    solution. NonVacuity.lean (untrusted, outside the comparator check) shows, through two-way
+    bridges, that PFA(aleph_0) holds and PFA(aleph_2), PFA(continuum) are refutable for the
+    challenge definitions (so PFA(aleph_1) is the only nontrivial value), that MA(aleph_0) holds and
+    MA(continuum) is refutable, and that Countryman (hence Aronszajn) lines exist in ZFC. Challenge.lean
+    elaborates to the same constants with and without the lakefile's leanOptions.
+
+alignment:
+  namespace: AronszajnPFA
+  statements:
+    - source: Moore 2009, Theorem 1.2; [MR] Theorem 1.4
+      lean: moore_universality
+      module: Challenge
+      status: proved
+      note: Delegates to Papers.martinez_ranero_wqo_aronszajn_lines_2011.mooreUniversality.
+    - source: Moore 2009, Proposition 6.1 (corrected); [MR] Theorem 3.12
+      lean: moore_dichotomy
+      module: Challenge
+      status: proved
+      note: Delegates to Papers.martinez_ranero_wqo_aronszajn_lines_2011.mooreDichotomy.
+    - source: "[MR] Theorem 1.3 (Moore 2006)"
+      lean: aronszajn_contains_countryman_or_reverse
+      module: Challenge
+      status: proved
+      note: Delegates to Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_3.
+    - source: Moore 2007, Theorem 1.6; Todorcevic, Walks, Theorem 2.1.12; [MR] Fact 3.10
+      lean: countryman_minimal_of_MA
+      module: Challenge
+      status: proved
+      note: Delegates to Papers.martinez_ranero_wqo_aronszajn_lines_2011.mooreMinimality.
+    - source: "[MR] Theorem 1.2"
+      lean: aronszajn_lines_wqo; aronszajn_lines_wqo_seq; aronszajn_or_countable_wqo
+      module: Challenge
+      status: proved
+      note: Delegates to theorem_1_2, theorem_1_2_seq, theorem_1_2_literal (package Main.lean).
+    - source: "[MR] Theorem 4.8"
+      lean: aronszajn_lines_bqo; aronszajn_or_countable_bqo
+      module: Challenge
+      status: proved
+      note: Delegates to theorem_4_8, theorem_4_8_literal (package Main.lean).
+    - source: Shelah 1976 (existence of Countryman lines)
+      lean: exists_countryman_line
+      module: Challenge
+      status: proved
+      note: Delegates to Papers.martinez_ranero_wqo_aronszajn_lines_2011.exists_isCountryman.

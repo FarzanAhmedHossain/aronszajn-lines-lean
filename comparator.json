@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "exists_countryman_line",
+    "countryman_minimal_of_MA",
+    "moore_universality",
+    "moore_dichotomy",
+    "aronszajn_contains_countryman_or_reverse",
+    "aronszajn_lines_wqo",
+    "aronszajn_lines_wqo_seq",
+    "aronszajn_lines_bqo",
+    "aronszajn_or_countable_wqo",
+    "aronszajn_or_countable_bqo"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
