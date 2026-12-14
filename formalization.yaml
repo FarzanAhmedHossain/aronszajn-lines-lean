@@ -38,10 +38,13 @@ classification:
   arxiv:
     - math.LO
   msc2020:
-    - 03E35
-    - 03E50
+    - 03E05
     - 03E57
+    - 03E50
+    - 03E35
     - 06A05
+    - 06A07
+    - 68V20
 
 sources:
   - title: A universal Aronszajn line
