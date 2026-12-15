@@ -1,6 +1,6 @@
 name = "aronszajn-pfa"
 version = "0.1.0"
-defaultTargets = ["ChallengeDeps", "Challenge", "Bridge", "Solution", "NonVacuity"]
+defaultTargets = ["PaperLib", "Papers", "ChallengeDeps", "Challenge", "Bridge", "Solution", "NonVacuity"]
 
 [leanOptions]
 pp.unicode.fun = true
